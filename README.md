@@ -160,6 +160,6 @@ refx -> docsx -> searchx
 - Keep default output short and readable.
 - Add `--json` or `--format json` for machine-readable output.
 - Add `--limit`, `--since`, `--fields`, or equivalent controls before commands can produce large output.
-- Cache raw responses locally when they are expensive, large, or rate-limited.
+- Cache raw responses locally when they are expensive, large, or rate-limited. `gwsx` is the exception: it never saves private mail or files.
 - Store secrets in environment variables or ignored local config, never in committed files.
 - Build read-only commands first. Add write commands only with dry-run and explicit confirmation.

@@ -67,7 +67,7 @@ For file-based local setup, copy `.env.example` to `.env` and fill values. `.env
 
 If `GWSCLI_OAUTH_TOKEN` is set, `gwscli` may use it instead of the saved sign-in. `gwsx` removes it when you pass `--profile`, so a profile always uses its own account.
 
-**Private data on disk:** like the other CLIs, `gwsx` caches each raw response. For `gwsx` that means private mail, file text, and calendar details, saved unencrypted in `~/.cache/agent-clis/gwsx/` (or under `AGENT_CLIS_CACHE`). On macOS and Linux the folder is readable only by you. Nothing deletes it automatically; remove the folder to clear it.
+**No saved copies:** unlike the other CLIs, `gwsx` does not cache responses. Mail, file text, and calendar details are only printed. Whatever runs `gwsx` may still keep that output, such as an AI agent's session history or a file you redirect it to.
 
 ## Before Committing
 

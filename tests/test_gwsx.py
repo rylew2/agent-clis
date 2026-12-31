@@ -92,7 +92,7 @@ def test_mail_search_prints_one_line_per_thread(fake, capsys):
     out = capsys.readouterr().out.splitlines()
     assert out[0] == "thread1 | 2026-01-02T03:04Z | Test Sender <sender@example.com> | Subject 1 | 3 msg"
     assert out[1] == "thread2 | 2026-01-02T03:04Z | sender@example.com | a b[31m | 3 msg"
-    assert len(out) == 3 and out[2].startswith("[raw cached: ")
+    assert len(out) == 2
     assert fake.calls[0]["argv"] == [
         "gmail", "search_threads", "--query=in:inbox", "--view=THREAD_VIEW_SUMMARY", "--pageSize=10",
     ]
@@ -104,7 +104,6 @@ def test_mail_search_json_is_one_compact_document(fake, capsys):
     out = capsys.readouterr().out
     assert out.count("\n") == 1
     data = json.loads(out)
-    assert Path(data.pop("cache_path")).is_file()
     assert data == {
         "threads": [
             {
@@ -343,11 +342,25 @@ def test_finds_and_runs_gwscli_on_path(fake, tmp_path, monkeypatch, capsys):
     exe.write_text(f"#!{sys.executable}\n{FAKE_GWSCLI}", encoding="utf-8")
     exe.chmod(0o755)
     monkeypatch.setenv("PATH", str(fake.folder))
-    monkeypatch.setenv("AGENT_CLIS_CACHE", str(tmp_path / "cache"))
     fake.returns({"threads": [thread()]})
     assert gwsx.main(["mail", "search", "x"]) == 0
     assert "thread1" in capsys.readouterr().out
-    assert (tmp_path / "cache" / "gwsx").stat().st_mode & 0o777 == 0o700
+
+
+@pytest.mark.parametrize("extra", [[], ["--json"]])
+@pytest.mark.parametrize(
+    "command", [["mail", "search", "x"], ["mail", "read", "t"], ["drive", "search", "x"], ["drive", "read", "f"], ["cal", "list"]]
+)
+def test_never_saves_responses_to_disk(fake, tmp_path, capsys, command, extra):
+    def files():
+        return {path for path in tmp_path.rglob("*") if path.name != "calls.jsonl"}
+
+    message = {"sender": "sender@example.com", "plaintextBody": "private"}
+    fake.returns({"messages": [message], "fileContent": "private", "title": "t"})
+    before = files()
+    assert gwsx.main([*command, *extra]) == 0
+    assert files() == before
+    assert "cache" not in capsys.readouterr().out
 
 
 def test_not_signed_in_names_the_login_command(fake, capsys):

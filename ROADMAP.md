@@ -45,7 +45,7 @@ Requirements:
 
 Status: working v1. `read` needs no key; `search` uses Exa and requires `EXA_API_KEY`.
 
-Goal: cover generic docs lookup with Exa search plus direct URL reads. This is useful even when Ref is not configured, but it is not the true Ref backend.
+Goal: cover generic docs lookup with Exa search plus direct URL reads.
 
 Initial commands:
 
@@ -60,28 +60,7 @@ Requirements:
 - Output URL, title, and concise excerpts.
 - Keep exact fetched content in cache for repeat reads.
 
-## 4. `refx` - Ref-backed Documentation Lookup
-
-Status: working v1. Requires `REF_API_KEY` and available Ref credits. `tools/list` has been verified locally; search/read may return Ref's "Not enough credits" account-level error.
-
-Goal: replace routine Ref MCP usage without loading Ref's MCP tool definitions into the agent session. `refx` talks to Ref's documented MCP HTTP endpoint and returns compact CLI output.
-
-Initial commands:
-
-```sh
-refx search "python fastapi dependency overrides"
-refx read "https://docs.python.org/3/library/argparse.html" --max-chars 4000
-refx tools
-```
-
-Requirements:
-
-- Read API key from `REF_API_KEY`.
-- Use Ref's MCP HTTP endpoint at `https://api.ref.tools/mcp`.
-- Cache raw tool results under ignored `cache/refx/`.
-- Keep default output capped and readable.
-
-## 5. `semgrepx` - Semgrep Wrapper
+## 4. `semgrepx` - Semgrep Wrapper
 
 Status: working v1. Requires `semgrep` on PATH. Semgrep registry configs may report pseudonymous rule metrics to Semgrep, per Semgrep's own CLI behavior.
 
@@ -100,7 +79,7 @@ Requirements:
 - Return only file, line, severity, rule, and message by default.
 - Save full JSON to cache for later inspection.
 
-## 6. `redditx` - Reddit Research
+## 5. `redditx` - Reddit Research
 
 Status: working v1 using public Reddit JSON endpoints.
 
@@ -119,7 +98,7 @@ Requirements:
 - Print top comments and score metadata.
 - Add hard output caps.
 
-## 7. `corosx` - COROS Reports
+## 6. `corosx` - COROS Reports
 
 Status: working v1 against the local SQLite cache at `~/.config/coros-mcp/cache.db`.
 
@@ -139,7 +118,7 @@ Requirements:
 - Avoid live API calls unless `--sync` is passed.
 - Keep workout creation/scheduling in MCP until write safety is designed.
 
-## 8. `browserx` - Repeatable Browser Checks
+## 7. `browserx` - Repeatable Browser Checks
 
 Status: partial v1. `links` is built. `screenshot` shells to Playwright via `npx`. `console` remains MCP/manual for now.
 
@@ -158,7 +137,7 @@ Requirements:
 - Keep MCP for exploratory UI control.
 - Use CLI only for fixed smoke checks, screenshots, console errors, and link crawling.
 
-## 9. `gwsx` - Google Workspace Reads
+## 8. `gwsx` - Google Workspace Reads
 
 Status: built v1, not yet run against a live account. Requires Google's `gwscli` on PATH, signed in with read-only access. Takes the place of the planned `googlex`.
 

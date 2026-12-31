@@ -6,7 +6,6 @@
 /bin/docsx text eol=lf
 /bin/gwsx text eol=lf
 /bin/redditx text eol=lf
-/bin/refx text eol=lf
 /bin/searchx text eol=lf
 /bin/semgrepx text eol=lf
 /bin/tokensx text eol=lf

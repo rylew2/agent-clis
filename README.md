@@ -138,8 +138,8 @@ These CLIs are intended to replace default-loaded MCPs for read-heavy workflows:
 | Prefer CLI | Instead of default MCP | Notes |
 |---|---|---|
 | `ytx` | `youtube-transcript` | Transcript fetch and source-note capture. |
-| `refx` | `ref` | First choice for library/framework/API docs when Ref credits are available. |
-| `docsx` | Exa-backed docs search | Fallback when Ref is unavailable, out of credits, or misses coverage. |
+| `docsx` | Exa-backed docs search | First choice for library/framework/API docs. |
+| `refx` | `ref` | Optional second try when `docsx` misses coverage. Needs paid Ref credits; skip it if there are none. |
 | `searchx` | `exa` | Broader web search/fetch outside dedicated docs lookup. |
 | `semgrepx` | `semgrep` | Native Semgrep scan output, capped and summarized. |
 | `redditx` | `reddit` | Public Reddit search/thread reads. |
@@ -152,7 +152,7 @@ Keep browser/Playwright and COROS MCPs optional rather than fully removed if you
 Documentation lookup priority:
 
 ```text
-refx -> docsx -> searchx
+docsx -> refx (only with Ref credits) -> searchx
 ```
 
 ## Design Rules

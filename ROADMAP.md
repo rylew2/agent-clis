@@ -158,9 +158,36 @@ Requirements:
 - Keep MCP for exploratory UI control.
 - Use CLI only for fixed smoke checks, screenshots, console errors, and link crawling.
 
+## 9. `gwsx` - Google Workspace Reads
+
+Status: built v1, not yet run against a live account. Requires Google's `gwscli` on PATH, signed in with read-only access. Takes the place of the planned `googlex`.
+
+Goal: read Gmail, Drive, and Calendar without loading their MCP tools or printing `gwscli`'s full JSON.
+
+Initial commands:
+
+```sh
+gwsx mail search "in:inbox" --limit 10
+gwsx mail read <thread-id>
+gwsx drive search "quarterly plan"
+gwsx drive read <file-id>
+gwsx cal list --days 7
+```
+
+Requirements:
+
+- Call only an explicit allowlist of read commands.
+- Print one line per result and capped plain text for reads.
+- Keep Google accounts apart with `--profile`.
+- Treat fetched content as untrusted.
+
+Next improvements:
+
+- Verify against a live account and on Windows.
+- Measure output size with `tokensx` before making any savings claim.
+
 ## Later
 
-- `googlex`: read-only Gmail/calendar summaries, with careful OAuth and PII handling.
 - `slackx`: working read-only permalink message/thread, channel history, search, and channel-list reads. Writes require dry-run and confirmation.
 - `atlassianx`: Jira/Confluence reads; writes require explicit audit logging.
 

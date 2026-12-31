@@ -5,10 +5,19 @@ from __future__ import annotations
 import argparse
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 from urllib.parse import urljoin
 
 from .common import AgentCliError, LinkExtractor, main_wrapper, print_json, request_text
+
+
+# Some sites serve Markdown, which has no <a> tags, to clients whose User-Agent
+# contains "agent". Asking for HTML explicitly overrides that.
+LINKS_HEADERS = {
+    "User-Agent": "agent-clis browserx/0.1",
+    "Accept": "text/html,application/xhtml+xml",
+}
 
 
 def cmd_screenshot(args: argparse.Namespace) -> int:
@@ -42,7 +51,7 @@ def cmd_screenshot(args: argparse.Namespace) -> int:
 
 
 def cmd_links(args: argparse.Namespace) -> int:
-    html = request_text(args.url, headers={"User-Agent": "agent-clis browserx/0.1"})
+    html = request_text(args.url, headers=LINKS_HEADERS)
     parser = LinkExtractor(args.url)
     parser.feed(html)
     seen: set[str] = set()
@@ -55,6 +64,11 @@ def cmd_links(args: argparse.Namespace) -> int:
         links.append({"url": absolute, "text": text})
         if len(links) >= args.limit:
             break
+    if not links:
+        print(
+            f"note: no links found in the response from {args.url} (it may not be HTML, or may need JavaScript)",
+            file=sys.stderr,
+        )
     if args.format == "json":
         print_json(links)
         return 0

@@ -9,7 +9,7 @@ from __future__ import annotations
 import pytest
 import requests
 
-from agent_clis import docsx, searchx, ytx
+from agent_clis import docsx, gwsx, searchx, ytx
 from agent_clis.common import AgentCliError, main_wrapper
 
 
@@ -82,7 +82,7 @@ def test_ytx_runtime_failure_exits_1_and_keeps_stdout_clean(capsys):
     assert "error: " in captured.err
 
 
-@pytest.mark.parametrize("module", [docsx, searchx, ytx])
+@pytest.mark.parametrize("module", [docsx, gwsx, searchx, ytx])
 def test_every_cli_routes_through_the_shared_wrapper(module, monkeypatch, capsys):
     """Each entrypoint must convert exceptions, not let them escape."""
 

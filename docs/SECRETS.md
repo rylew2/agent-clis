@@ -15,8 +15,8 @@ Future tools may need credentials:
 | `refx` | `REF_API_KEY` and available Ref credits |
 | `figmax` | `FIGMA_TOKEN` (Figma personal access token) |
 | `slackx` | `SLACK_TOKEN`, `SLACK_USER_TOKEN`, or `SLACK_BOT_TOKEN` |
+| `gwsx` | None of its own; uses the Google sign-in stored by `gwscli` |
 | future `redditx` OAuth mode | Reddit OAuth client ID/secret |
-| `googlex` | Google OAuth/application credentials |
 | `atlassianx` | Atlassian API token |
 
 ## Setup Pattern
@@ -60,6 +60,14 @@ security add-generic-password -U -s agent-clis -a EXA_API_KEY -w
 Lookup order: real environment variables, then `.env`, then Keychain.
 
 For file-based local setup, copy `.env.example` to `.env` and fill values. `.env` is ignored by Git. The CLIs load `.env` from this repo, from the current directory tree, or from `%USERPROFILE%\.config\agent-clis\.env` on Windows or `~/.config/agent-clis/.env` on macOS/Linux; real environment variables win over `.env` values.
+
+## gwsx
+
+`gwsx` never reads or stores a Google token itself. `gwscli auth login` saves the sign-in in your user config folder, or inside `~/.config/agent-clis/gwsx/profiles/NAME/` for `--profile NAME`. Treat both as secrets. Sign in with `--bundle=readonly` so the token cannot change anything.
+
+If `GWSCLI_OAUTH_TOKEN` is set, `gwscli` may use it instead of the saved sign-in. `gwsx` removes it when you pass `--profile`, so a profile always uses its own account.
+
+**Private data on disk:** like the other CLIs, `gwsx` caches each raw response. For `gwsx` that means private mail, file text, and calendar details, saved unencrypted in `~/.cache/agent-clis/gwsx/` (or under `AGENT_CLIS_CACHE`). On macOS and Linux the folder is readable only by you. Nothing deletes it automatically; remove the folder to clear it.
 
 ## Before Committing
 

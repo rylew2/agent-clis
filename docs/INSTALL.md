@@ -59,6 +59,7 @@ docsx --help
 refx --help
 semgrepx --help
 redditx --help
+gwsx --help
 corosx --help
 browserx --help
 tokensx --help
@@ -69,6 +70,29 @@ Optional external tools:
 
 - `semgrepx` needs Semgrep on PATH: `python -m pip install semgrep` or `python3 -m pip install semgrep`. Registry configs such as `auto` may report pseudonymous rule metrics to Semgrep.
 - `browserx screenshot` needs Playwright's Node CLI: `npm install -g playwright` and `playwright install chromium`
+
+## gwsx Setup
+
+`gwsx` runs Google's official `gwscli`. The npm package needs Node.js 22 or later and downloads the `gwscli` binary on first use:
+
+```sh
+npm install -g @googleworkspace/gwscli
+gwscli logging off
+gwscli auth login gmail drive calendar --bundle=readonly
+gwsx mail search "in:inbox" --limit 3
+```
+
+`gwscli logging off` turns off Google's usage logging, which is on by default. `--bundle=readonly` asks Google for read-only access.
+
+For a second Google account, pick a profile name (letters, digits, `-`, `_`) and use it once:
+
+```sh
+gwsx mail search "in:inbox" --profile work
+```
+
+The error prints the exact sign-in command for that profile. Run it, then repeat the search. Logging is also set per profile: run the same command with everything from `gwscli` onward replaced by `gwscli logging off`.
+
+Each profile is a separate home folder under `~/.config/agent-clis/gwsx/profiles/`. With the npm package, each one also downloads its own copy of the `gwscli` binary.
 
 ## Run Without Installing
 

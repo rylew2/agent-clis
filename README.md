@@ -10,7 +10,6 @@ Personal command-line tools for agent workflows. The goal is to replace narrow, 
 | `twitterx` | working; public retrieval verified | No MCP; X/Twitter | Export conversation text/JSON and images/videos with an isolated gallery-dl backend. See [docs/TWITTERX.md](docs/TWITTERX.md). |
 | `searchx` | working, requires `EXA_API_KEY` | `exa` MCP | Compact Exa web search/fetch wrapper. |
 | `docsx` | working, search requires `EXA_API_KEY` | Docs-search workflows; Exa-backed | Generic documentation search/read wrapper. |
-| `refx` | working, requires `REF_API_KEY` and Ref credits | `ref` MCP | Ref-backed documentation lookup via Ref's MCP HTTP endpoint. |
 | `semgrepx` | working, requires Semgrep CLI | `semgrep` MCP | Semgrep wrapper that returns concise findings. |
 | `redditx` | working, reads public old.reddit pages (no API key; rate-limited) | `reddit` MCP | Reddit search/thread reader with cached raw data. |
 | `figmax` | working, requires `FIGMA_TOKEN` | `figma` MCP for read-only inspection | Figma file/node summaries, comment reads, and node image exports. |
@@ -67,7 +66,6 @@ Measured on 2026-05-09 with `tokensx`. These are approximate output-token counts
 | `searchx search` for Python argparse docs | Raw Exa search JSON, similar to what an Exa MCP call may expose if not compacted | 1,845 | 46,430 | 96% |
 | `docsx read` Python argparse page | Full extracted documentation page text | 636 | 42,137 | 98% |
 | `searchx fetch` Python argparse page | Raw Exa contents JSON, similar to an Exa fetch MCP payload if not compacted | 650 | 20,729 | 97% |
-| `refx search` for Python argparse docs | Raw Ref MCP tool result plus estimated 400-1,000 token MCP startup/schema cost | 547 | 717-1,317 total | ~24-58% total savings; no output-only win |
 | `redditx search` Claude Code posts | Raw Reddit public JSON search response | 1,624 | 5,158 | 69% |
 | `semgrepx scan` with no findings | Raw Semgrep JSON output | 57 | 950 | 94% |
 | `ytx transcript` | Timestamped YouTube transcript segments | 9,705 | 12,868 | 25% |
@@ -129,7 +127,7 @@ The installers use `pipx` if available, otherwise `pip --user -e .`. Open a new 
 
 ## Secrets
 
-No secrets are required for `ytx`, `semgrepx`, `redditx`, or most `browserx` commands. `redditx` reads public old.reddit.com pages and is rate-limited per IP, so space repeated calls a few seconds apart. `searchx` and `docsx search` read `EXA_API_KEY`; `refx` reads `REF_API_KEY`; `figmax` reads `FIGMA_TOKEN`; `slackx` reads `SLACK_TOKEN`, `SLACK_USER_TOKEN`, or `SLACK_BOT_TOKEN`; `gwsx` has no key of its own and uses the `gwscli` sign-in; see [docs/SECRETS.md](docs/SECRETS.md). `.env` is ignored, and `.env.example` contains only placeholders.
+No secrets are required for `ytx`, `semgrepx`, `redditx`, or most `browserx` commands. `redditx` reads public old.reddit.com pages and is rate-limited per IP, so space repeated calls a few seconds apart. `searchx` and `docsx search` read `EXA_API_KEY`; `figmax` reads `FIGMA_TOKEN`; `slackx` reads `SLACK_TOKEN`, `SLACK_USER_TOKEN`, or `SLACK_BOT_TOKEN`; `gwsx` has no key of its own and uses the `gwscli` sign-in; see [docs/SECRETS.md](docs/SECRETS.md). `.env` is ignored, and `.env.example` contains only placeholders.
 
 ## Agent Config Guidance
 
@@ -138,8 +136,7 @@ These CLIs are intended to replace default-loaded MCPs for read-heavy workflows:
 | Prefer CLI | Instead of default MCP | Notes |
 |---|---|---|
 | `ytx` | `youtube-transcript` | Transcript fetch and source-note capture. |
-| `refx` | `ref` | First choice for library/framework/API docs when Ref credits are available. |
-| `docsx` | Exa-backed docs search | Fallback when Ref is unavailable, out of credits, or misses coverage. |
+| `docsx` | Exa-backed docs search | First choice for library/framework/API docs. |
 | `searchx` | `exa` | Broader web search/fetch outside dedicated docs lookup. |
 | `semgrepx` | `semgrep` | Native Semgrep scan output, capped and summarized. |
 | `redditx` | `reddit` | Public Reddit search/thread reads. |
@@ -152,7 +149,7 @@ Keep browser/Playwright and COROS MCPs optional rather than fully removed if you
 Documentation lookup priority:
 
 ```text
-refx -> docsx -> searchx
+docsx -> searchx
 ```
 
 ## Design Rules

@@ -12,7 +12,6 @@ Future tools may need credentials:
 |---|---|
 | `searchx` | `EXA_API_KEY` |
 | `docsx search` | `EXA_API_KEY` |
-| `refx` | `REF_API_KEY` and available Ref credits |
 | `figmax` | `FIGMA_TOKEN` (Figma personal access token) |
 | `slackx` | `SLACK_TOKEN`, `SLACK_USER_TOKEN`, or `SLACK_BOT_TOKEN` |
 | `gwsx` | None of its own; uses the Google sign-in stored by `gwscli` |
@@ -27,14 +26,12 @@ Windows PowerShell:
 
 ```powershell
 [Environment]::SetEnvironmentVariable("EXA_API_KEY", "your-key", "User")
-[Environment]::SetEnvironmentVariable("REF_API_KEY", "your-key", "User")
 ```
 
 macOS/Linux:
 
 ```sh
 export EXA_API_KEY="your-key"
-export REF_API_KEY="your-key"
 export SLACK_USER_TOKEN="xoxp-your-token"
 ```
 

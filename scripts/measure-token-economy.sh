@@ -52,7 +52,6 @@ run_benchmark_command "ytx-transcript" ytx transcript YHk45NEpspE --no-header
 run_benchmark_command "searchx-search" searchx search "Python argparse documentation" --limit 3 --max-chars 1000
 run_benchmark_command "docsx-search" docsx search "Python argparse documentation" --limit 3 --max-chars 1000
 run_benchmark_command "docsx-read" docsx read "https://docs.python.org/3/library/argparse.html" --max-chars 1000
-run_benchmark_command "refx-search" refx search "Python argparse documentation" --max-chars 1000
 run_benchmark_command "redditx-search" redditx search "Claude Code" --subreddit ClaudeAI --limit 3 --max-chars 1000
 run_benchmark_command "corosx-status" corosx status
 run_benchmark_command "browserx-links" browserx links "https://example.com" --limit 10

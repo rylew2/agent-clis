@@ -56,7 +56,6 @@ Then test:
 ytx --help
 searchx --help
 docsx --help
-refx --help
 semgrepx --help
 redditx --help
 gwsx --help
